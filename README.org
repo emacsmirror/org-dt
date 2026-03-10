@@ -1,0 +1,47 @@
+#+title: Org dynamic templates
+#+author: nick
+
+* Org dynamic templates
+I've make this package for define template folder for org files, you can define a folder and all org
+files are converted in a template
+
+** TODO [#A] multilib [1/2] [50%]
+- [ ] Support to org-capture
+- [X] Support to org-roam-capture
+
+** TODO [#B] remove file+head type [0/1] [0%]
+file+head (headline) is not required is possible use everthing on a template
+- [ ] remove file+head
+
+** Usage example
+This is my usage, i like select the directory to save a note, if you not like it, please see the
+example2 (this examples only is valid at a org roam)
+
+*** example - 1
+#+begin_src emacs-lisp
+(defun my/ask-dir ()
+        (concat (read-directory-name "Directory: " default-directory)))
+
+(use-package org-dynamic-templates
+        :after org-roam
+        :config
+        (advice-add 'org-roam-capture :before #'org-dt-load-templates)
+        :custom
+        (org-dt-capture-target "%(concat (my/ask-dir) \"/\" \"${slug}.org\")")
+        (org-dt-file-header "#+title: ${title}\n")
+        :vc (:url "https://codeberg.org/niqc/org-dynamic-templates.git"
+                  :branch "main"))
+#+end_src
+
+*** example - 2
+#+begin_src emacs-lisp
+(use-package org-dynamic-templates
+        :after org-roam
+        :config
+        (advice-add 'org-roam-capture :before #'org-dt-load-templates)
+        :custom
+        (org-dt-capture-target "%<%Y%m%d%H%M%S>-${slug}.org")
+        (org-dt-file-header "#+title: ${title}\n")
+        :vc (:url "https://codeberg.org/niqc/org-dynamic-templates.git"
+                  :branch "main"))
+#+end_src
