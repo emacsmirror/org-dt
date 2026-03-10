@@ -45,3 +45,23 @@ example2 (this examples only is valid at a org roam)
         :vc (:url "https://codeberg.org/niqc/org-dynamic-templates.git"
                   :branch "main"))
 #+end_src
+
+* Galery
+
+#+CAPTION: A example of a structure
+[[./assets/usage_01.png]]
+
+#+CAPTION: Custom group of org dynamic templates
+[[./assets/usage_02.png]]
+
+#+CAPTION: Supported structure for templates folder
+[[./assets/usage_03.png]]
+
+#+CAPTION: Select where you can get your catpture template
+[[./assets/usage_04.png]]
+
+#+CAPTION: List of templates from selected folder
+[[./assets/usage_05.png]]
+
+#+CAPTION: Model when select a templates
+[[./assets/usage_06.png]]
