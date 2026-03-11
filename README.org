@@ -1,17 +1,39 @@
-#+title: Org dynamic templates
 #+author: nick
 
 * Org dynamic templates
 I've make this package for define template folder for org files, you can define a folder and all org
 files are converted in a template
 
-** TODO [#A] multilib [1/2] [50%]
+** Customize
+For more informations to customize, run ~M-x~ ~customize-group~ ~org-dt~
+
+*** Custom variables
+- ~org-dt-templates-folder~
+  Specify folder to get your templates (to be renamed)
+
+- ~org-dt-capture-target~
+  Target used in the file+head for dynamic templates
+
+- ~org-dt-capture-head~
+  Default header used in file creation (to be removed)
+
+*** Custom commands
+- ~org-dt-toggle-always-use-last-category~
+  Disables category selection and always uses the last selected template folder
+
+** ToDo
+*** TODO [#B] multilib [1/2] [50%]
 - [ ] Support to org-capture
 - [X] Support to org-roam-capture
 
-** TODO [#B] remove file+head type [0/1] [0%]
+*** TODO [#B] remove file+head type [0/1] [0%]
 file+head (headline) is not required is possible use everthing on a template
-- [ ] remove file+head
+- [ ] remove ~file+head~ and resolve only ~file~
+
+*** TODO [#A] rename template variable [0/3] [0%]
+- [ ] rename variable org-dt--templates-folder
+- [ ] add variable to custom group
+- [ ] update Description
 
 ** Usage example
 This is my usage, i like select the directory to save a note, if you not like it, please see the
