@@ -35,6 +35,9 @@ file+head (headline) is not required is possible use everthing on a template
 - [ ] add variable to custom group
 - [ ] update Description
 
+*** TODO [#C] rename main variable group [0/1] [0%]
+- [ ] rename default variable group to org-dt
+
 ** Usage example
 This is my usage, i like select the directory to save a note, if you not like it, please see the
 example2 (this examples only is valid at a org roam)
