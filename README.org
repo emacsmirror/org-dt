@@ -14,9 +14,6 @@ For more informations to customize, run ~M-x~ ~customize-group~ ~org-dt~
 - ~org-dt-capture-target~
   Target used in the file+head for dynamic templates
 
-- ~org-dt-capture-head~
-  Default header used in file creation (to be removed)
-
 ** Custom commands
 - ~org-dt-toggle-always-use-last-category~
   Disables category selection and always uses the last selected template folder
@@ -36,7 +33,6 @@ example2 (this examples only is valid at a org roam)
         (advice-add 'org-roam-capture :before #'org-dt-load-templates)
         :custom
         (org-dt-capture-target "%(concat (my/ask-dir) \"/\" \"${slug}.org\")")
-        (org-dt-file-header "#+title: ${title}\n")
         :vc (:url "https://codeberg.org/niqc/org-dynamic-templates.git"
                   :branch "main"))
 #+end_src
@@ -49,7 +45,6 @@ example2 (this examples only is valid at a org roam)
         (advice-add 'org-roam-capture :before #'org-dt-load-templates)
         :custom
         (org-dt-capture-target "%<%Y%m%d%H%M%S>-${slug}.org")
-        (org-dt-file-header "#+title: ${title}\n")
         :vc (:url "https://codeberg.org/niqc/org-dynamic-templates.git"
                   :branch "main"))
 #+end_src

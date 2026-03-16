@@ -19,11 +19,6 @@
   :type 'string
   :group 'org-dt)
 
-(defcustom org-dt-capture-head "#+title: ${title}\n"
-	"Default header used in file creation"
-  :type 'string
-  :group 'org-dt)
-
 ;; (defcustom org-dt-using-roam nil
 ;; 	"Define as t if you use org roam"
 ;; 	:type 'boolean
@@ -101,7 +96,7 @@
                     plain
                     (file ,file)
                     :if-new
-										(file+head ,org-dt-capture-target ,org-dt-capture-head)
+										(file ,org-dt-capture-target)
 										:unnarrowed t))))))
 
 ;; (defun org-dt-load-templates ()
