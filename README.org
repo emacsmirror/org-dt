@@ -21,28 +21,11 @@ For more informations to customize, run ~M-x~ ~customize-group~ ~org-dt~
 - ~org-dt-toggle-always-use-last-category~
   Disables category selection and always uses the last selected template folder
 
-* ToDo
-** TODO [#B] multilib [1/2] [50%]
-- [ ] Support to org-capture
-- [X] Support to org-roam-capture
-
-** TODO [#B] remove file+head type [0/1] [0%]
-file+head (headline) is not required is possible use everthing on a template
-- [ ] remove ~file+head~ and resolve only ~file~
-
-** TODO [#A] rename template variable [0/3] [0%]
-- [ ] rename variable org-dt--templates-folder
-- [ ] add variable to custom group
-- [ ] update Description
-
-** TODO [#C] rename main variable group [0/1] [0%]
-- [ ] rename default variable group to org-dt
-
 * Usage example
 This is my usage, i like select the directory to save a note, if you not like it, please see the
 example2 (this examples only is valid at a org roam)
 
-** example - 1
+** example 1
 #+begin_src emacs-lisp
 (defun my/ask-dir ()
         (concat (read-directory-name "Directory: " default-directory)))
@@ -58,7 +41,7 @@ example2 (this examples only is valid at a org roam)
                   :branch "main"))
 #+end_src
 
-** example - 2
+** example 2
 #+begin_src emacs-lisp
 (use-package org-dynamic-templates
         :after org-roam
@@ -71,22 +54,26 @@ example2 (this examples only is valid at a org roam)
                   :branch "main"))
 #+end_src
 
-* Galery
+* Gallery
 
-#+CAPTION: A example of a structure
-[[./assets/usage_01.png]]
+#+begin_export html
+<div align="center">
+	<img src="./assets/usage_01.png" width="600"><br>
+	<sub>A example of a structure</sub><br><br>
 
-#+CAPTION: Custom group of org dynamic templates
-[[./assets/usage_02.png]]
+	<img src="./assets/usage_02.png" width="600"><br>
+	<sub>Custom group of org dynamic templates</sub><br><br>
 
-#+CAPTION: Supported structure for templates folder
-[[./assets/usage_03.png]]
+	<img src="./assets/usage_03.png" width="600"><br>
+	<sub>Supported structure for templates folder</sub><br><br>
 
-#+CAPTION: Select where you can get your catpture template
-[[./assets/usage_04.png]]
+	<img src="./assets/usage_04.png" width="600"><br>
+	<sub>Select where you can get your capture template</sub><br><br>
 
-#+CAPTION: List of templates from selected folder
-[[./assets/usage_05.png]]
+	<img src="./assets/usage_05.png" width="600"><br>
+	<sub>List of templates from selected folder</sub><br><br>
 
-#+CAPTION: Model when select a templates
-[[./assets/usage_06.png]]
+	<img src="./assets/usage_06.png" width="600"><br>
+	<sub>Model when selecting a template</sub>
+</div>
+#+end_export
