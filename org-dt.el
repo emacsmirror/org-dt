@@ -31,7 +31,7 @@
   :group 'org-dt)
 
 (defcustom org-dt--templates-folder "templates"
-	"Folder to save your templates"
+	"Folder to save your templates."
 	:type 'string
 	:group 'org-dt)
 
@@ -48,7 +48,7 @@
   :group 'org-dt)
 
 (defcustom org-dt-using-roam nil
-	"Define as t if you use org roam"
+	"Define as t if you use org roam."
 	:type 'boolean
 	:group 'org-dt)
 
@@ -56,7 +56,7 @@
 	"Last template category used.")
 
 (defun org-dt--templates-dir ()
-	"Return current directory"
+	"Return current directory."
 	(when-let* ((project (project-current)))
 		(expand-file-name org-dt--templates-folder
 											(project-root project))))
@@ -70,7 +70,9 @@
 					 (if org-dt--always-use-last-category "enabled" "disabled")))
 
 (defun org-dt--generate-key (name used-keys)
-	"Generate unique key for template"
+	"Generate unique key for template.
+Argument NAME Name of template.
+Argument USED-KEYS List of used keys."
 	(let ((chars (string-to-list name))
 				key)
 		(while (and chars (member (setq key (string (pop chars))) used-keys)))
@@ -78,7 +80,8 @@
 				(number-to-string (length used-keys)))))
 
 (defun org-dt--select-template-dir (root)
-	"Select template directory."
+	"Select template directory.
+Argument ROOT Root directory."
 	(let* ((dirs
 					(cons root
 								(seq-filter
@@ -106,18 +109,21 @@
 
 
 (defun org-dt--resolve-capture-target ()
+	"Resolve if org-dt-capture-target is a function or string."
   (if (functionp org-dt-capture-target)
       (funcall org-dt-capture-target)
     org-dt-capture-target))
 
 (defun org-dt--set-templates (templates)
+	"Define template for org or roam.
+Argument TEMPLATES List of templates to define."
   (set (if org-dt-using-roam
            'org-roam-capture-templates
          'org-capture-templates)
        templates))
 
 (defun org-dt-load-templates ()
-	"Load templates from project root folder"
+	"Load templates from project root folder."
 	(interactive)
 	(when-let* ((root (org-dt--templates-dir))
 							((file-directory-p root))
