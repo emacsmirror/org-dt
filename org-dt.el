@@ -1,4 +1,4 @@
-;;; org-dynamic-templates.el --- Templating package -*- lexical-binding: t -*-
+;;; org-dt.el --- Templating package -*- lexical-binding: t -*-
 
 ;; Version: 0.1.0
 ;; Package-Requires: ((emacs "29.1") (compat "30"))
@@ -10,7 +10,7 @@
 
 ;;; Code:
 
-(defgroup org-dynamic-templates nil
+(defgroup org-dt nil
   "Dynamic templates loaded from directories."
   :group 'org-dt)
 
@@ -176,5 +176,5 @@
 ;;                 (file+head ,target ,head)
 ;;                 :unnarrowed t))))))
 
-(provide 'org-dynamic-templates)
-;;; org-dynamic-templates.el ends here
+(provide 'org-dt)
+;;; org-dt.el ends here
