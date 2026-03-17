@@ -27,7 +27,7 @@ example2 (this examples only is valid at a org roam)
 (defun my/ask-dir ()
         (concat (read-directory-name "Directory: " default-directory)))
 
-(use-package org-dynamic-templates
+(use-package org-dt
         :after org-roam
         :config
         (advice-add 'org-roam-capture :before #'org-dt-load-templates)
@@ -39,7 +39,7 @@ example2 (this examples only is valid at a org roam)
 
 ** example 2
 #+begin_src emacs-lisp
-(use-package org-dynamic-templates
+(use-package org-dt
         :after org-roam
         :config
         (advice-add 'org-roam-capture :before #'org-dt-load-templates)
