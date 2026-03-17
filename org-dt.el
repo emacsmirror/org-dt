@@ -40,22 +40,24 @@
 	:type 'boolean
 	:group 'org-dt)
 
-(defcustom org-dt-capture-target "${slug}.org"
-	"Target used in the file+head for dyanmic templates"
-  :type 'string
+(defcustom org-dt-capture-target "~/.notes/hello.org"
+  "Target used in the file for dynamic templates."
+  :type '(choice
+          (string :tag "Target string")
+          (function :tag "Function that returns the target"))
   :group 'org-dt)
 
-;; (defcustom org-dt-using-roam nil
-;; 	"Define as t if you use org roam"
-;; 	:type 'boolean
-;; 	:group 'org-dt)
+(defcustom org-dt-using-roam nil
+	"Define as t if you use org roam"
+	:type 'boolean
+	:group 'org-dt)
 
 (defvar org-dt--last-template-category nil
 	"Last template category used.")
 
 (defun org-dt--templates-dir ()
 	"Return current directory"
-	(when-let ((project (project-current)))
+	(when-let* ((project (project-current)))
 		(expand-file-name org-dt--templates-folder
 											(project-root project))))
 
@@ -102,6 +104,18 @@
 				(setq org-dt--last-template-category dir)
 				dir)))))
 
+
+(defun org-dt--resolve-capture-target ()
+  (if (functionp org-dt-capture-target)
+      (funcall org-dt-capture-target)
+    org-dt-capture-target))
+
+(defun org-dt--set-templates (templates)
+  (set (if org-dt-using-roam
+           'org-roam-capture-templates
+         'org-capture-templates)
+       templates))
+
 (defun org-dt-load-templates ()
 	"Load templates from project root folder"
 	(interactive)
@@ -110,20 +124,27 @@
 							(dir (org-dt--select-template-dir root))
 							(files (sort (directory-files dir t "\\.org$")
 													 #'string<)))
-		(let ((used-keys '()))
-      (setq org-roam-capture-templates
-            (cl-loop
-             for file in files
-             for name = (file-name-base file)
-             for key = (org-dt--generate-key name used-keys)
-             do (push key used-keys)
-             collect
-             `(,key ,name
-                    plain
-                    (file ,file)
-                    :if-new
-										(file ,org-dt-capture-target)
-										:unnarrowed t))))))
+    (let ((used-keys '())
+          (target (org-dt--resolve-capture-target)))
+      (org-dt--set-templates
+       (cl-loop
+        for file in files
+        for name = (file-name-base file)
+        for key = (org-dt--generate-key name used-keys)
+        do (push key used-keys)
+        collect
+        (if org-dt-using-roam
+            `(,key ,name
+                   plain
+                   (file ,file)
+                   :if-new
+                   (file ,target)
+                   :unnarrowed t)
+          `(,key ,name
+                 plain
+                 (file ,target)
+								 (file, file)
+			           :unnarrowed t)))))))
 
 (provide 'org-dt)
 ;;; org-dt.el ends here
