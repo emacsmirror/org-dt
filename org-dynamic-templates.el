@@ -1,4 +1,14 @@
-;; -*- lexical-binding: t; -*-
+;;; org-dynamic-templates.el --- Templating package -*- lexical-binding: t -*-
+
+;; Version: 0.1.0
+;; Package-Requires: ((emacs "29.1") (compat "30"))
+;; URL: https://codeberg.org/niqc/org-dynamic-templates
+
+;;; Commentary:
+
+;; Define template folder for org files, you can define a folder and all org files are converted in a template
+
+;;; Code:
 
 (defgroup org-dynamic-templates nil
   "Dynamic templates loaded from directories."
@@ -167,3 +177,4 @@
 ;;                 :unnarrowed t))))))
 
 (provide 'org-dynamic-templates)
+;;; org-dynamic-templates.el ends here
