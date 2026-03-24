@@ -26,18 +26,16 @@
 
 ;;; Code:
 
+(require 'cl-lib)
+(require 'project)
+
 (defgroup org-dt nil
   "Dynamic templates loaded from directories."
   :group 'org-dt)
 
-(defcustom org-dt--templates-folder "templates"
+(defcustom org-dt-templates-folder "templates"
 	"Folder to save your templates."
 	:type 'string
-	:group 'org-dt)
-
-(defcustom org-dt--always-use-last-category nil
-	"If non-nil, always reuse the last template category."
-	:type 'boolean
 	:group 'org-dt)
 
 (defcustom org-dt-capture-target "~/.notes/hello.org"
@@ -52,13 +50,16 @@
 	:type 'boolean
 	:group 'org-dt)
 
+(defvar org-dt--always-use-last-category nil
+	"If non-nil, always reuse the last template category.")
+
 (defvar org-dt--last-template-category nil
 	"Last template category used.")
 
 (defun org-dt--templates-dir ()
 	"Return current directory."
 	(when-let* ((project (project-current)))
-		(expand-file-name org-dt--templates-folder
+		(expand-file-name org-dt-templates-folder
 											(project-root project))))
 
 (defun org-dt-toggle-always-use-last-category ()
