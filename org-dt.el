@@ -1,7 +1,8 @@
-;;; org-dt.el --- Templating package -*- lexical-binding: t -*-
+;;; org-dt.el --- Dynamic templating loader -*- lexical-binding: t -*-
 
 ;; Version: 0.1.0
-;; Package-Requires: ((emacs "29.1") (compat "30"))
+;; Package-Requires: ((emacs "29.1"))
+;; Keywords: convenience
 ;; URL: https://codeberg.org/niqc/org-dynamic-templates
 
 ;; SPDX-License-Identifier: AGPL-3.0-or-later
