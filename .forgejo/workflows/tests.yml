@@ -38,6 +38,8 @@ jobs:
       - name: Run Eask
         working-directory: ${{ github.workspace }}
         run: |
+          # Melpazoid tests running on eask, cannot ignore files
+          rm .dir-locals.el
           export PATH="$HOME/.local/bin:$PATH"
           eask compile
           eask test melpazoid
