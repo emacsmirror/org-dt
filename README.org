@@ -4,46 +4,101 @@
 I've make this package for define template folder for org files, you can define a folder and all org
 files are converted in a template
 
+#+begin_export html
+<div align="center">
+
+    <!-- License -->
+    <a href="https://codeberg.org/niqc/org-dynamic-templates/raw/branch/main/LICENSE.txt"><img alt="license" src="https://img.shields.io/badge/License-AGPL_V3-blue.svg?style=for-the-badge"/></a>
+
+    <!-- Stars -->
+    <img alt="stars" src="https://img.shields.io/badge/dynamic/json?url=https://codeberg.org/api/v1/repos/niqc/org-dynamic-templates&query=$.stars_count&style=for-the-badge&label=stars"/>
+
+    <!-- Issues -->
+    <a href="https://codeberg.org/niqc/org-dynamic-templates/issues"> <img alt="issues" src="https://img.shields.io/badge/dynamic/json?url=https://codeberg.org/api/v1/repos/niqc/org-dynamic-templates&query=$.open_issues_count&suffix=open&style=for-the-badge&label=issues"/></a>
+
+    <hr>
+
+    <img src="./assets/org.png" width="250">
+</div>
+#+end_export
+
 * Customize
 For more informations to customize, run ~M-x~ ~customize-group~ ~org-dt~
 
 ** Custom variables
-- ~org-dt-templates-folder~
-  Specify folder to get your templates (to be renamed)
+- ~org-dt-templates-folder~ Specify folder to get your templates
 
-- ~org-dt-capture-target~
-  Target used in the file+head for dynamic templates
+- ~org-dt-capture-target~ This parameter is used by Org Capture and Org-roam. It accepts either a
+  string or a function, but functions are not supported when used with Org-roam.
 
 ** Custom commands
 - ~org-dt-toggle-always-use-last-category~
   Disables category selection and always uses the last selected template folder
 
 * Usage example
-This is my usage, i like select the directory to save a note, if you not like it, please see the
-example2 (this examples only is valid at a org roam)
+Below are some simple examples. I'd like to emphasize that creativity is the limit—if you don't like
+saving your files in different folders, you can easily adapt the examples with simple functions to
+better suit your needs.
 
-** example 1
+For instance, instead of choosing the directory manually, you could define the save location based
+on the template's folder. If you run into any difficulties or need help creating new functions, I'd
+be happy to assist you.
+
+Feel free to reach out to me on [[https://t.me/realnck][Telegram]].
+
+**  Org capture
+
+*** Example 1
+
 #+begin_src emacs-lisp
-(defun my/ask-dir ()
-        (concat (read-directory-name "Directory: " default-directory)))
-
 (use-package org-dt
         :after org-roam
         :config
+        (defun my/ask-dir ()
+          (concat (read-directory-name "Directory: " default-directory)))
+
+        (defun my/new-note ()
+          (let* ((title (read-string "Node name: "))
+                 (dir (my/ask-dir)))
+            ;; You can get this var on your org template, like
+            ;; #+title: %(identity node-title)
+            (setq node-title title)
+            (expand-file-name (concat title ".org") dir)))
+
         (advice-add 'org-roam-capture :before #'org-dt-load-templates)
         :custom
+        (org-dt-capture-target #'my/new-note-file)
+        :vc (:url "https://codeberg.org/niqc/org-dynamic-templates.git"
+                  :branch "main")
+#+end_src
+
+**  Org roam
+*** Example 1
+This is my usage, i like select the directory to save a note, if you not like it, please see the
+"Example 2" (this examples only is valid at a org roam)
+
+#+begin_src emacs-lisp
+(use-package org-dt
+        :after org-roam
+        :config
+        (defun my/ask-dir ()
+          (concat (read-directory-name "Directory: " default-directory)))
+        (advice-add 'org-roam-capture :before #'org-dt-load-templates)
+        :custom
+        (org-dt-using-roam t)
         (org-dt-capture-target "%(concat (my/ask-dir) \"/\" \"${slug}.org\")")
         :vc (:url "https://codeberg.org/niqc/org-dynamic-templates.git"
                   :branch "main"))
 #+end_src
 
-** example 2
+*** Example 2
 #+begin_src emacs-lisp
 (use-package org-dt
         :after org-roam
         :config
         (advice-add 'org-roam-capture :before #'org-dt-load-templates)
         :custom
+        (org-dt-using-roam t)
         (org-dt-capture-target "%<%Y%m%d%H%M%S>-${slug}.org")
         :vc (:url "https://codeberg.org/niqc/org-dynamic-templates.git"
                   :branch "main"))
@@ -72,3 +127,12 @@ example2 (this examples only is valid at a org roam)
 	<sub>Model when selecting a template</sub>
 </div>
 #+end_export
+
+* Related packages
+- [[https://github.com/conao3/org-generate.el/][org-generate]] (avaliable on melpa): Provides utilities to generate Org content programmatically,
+  and can be used to scaffold larger structures or even entire projects. This project differs by
+  focusing on dynamic template resolution, allowing templates to adapt based on context such as file
+  name, directory, or user-defined functions.
+
+  Although it differs from org-dynamic-templates, it might still be what you're looking for
+  depending on your use case.
